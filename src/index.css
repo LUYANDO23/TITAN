@@ -1,0 +1,87 @@
+body {
+  margin: 0;
+  background: #1b1d22;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.workspace {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start; /* let the page grow with its content */
+  padding: 2rem 0;
+}
+
+.format-toolbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #25282f;
+  border-bottom: 1px solid #353944;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+.format-toolbar button {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #3d424e;
+  border-radius: 6px;
+  background: #2f333c;
+  color: #d8dbe2;
+  cursor: pointer;
+}
+
+.format-toolbar button:hover:not(:disabled) { background: #3a3f4a; }
+.format-toolbar button.active { background: #5b6cff; border-color: #5b6cff; color: #fff; }
+.format-toolbar .element-label { margin-left: auto; color: #8d93a3; }
+.format-toolbar .divider { width: 1px; height: 1.2rem; background: #3d424e; margin: 0 0.25rem; }
+.screenplay-page {
+  flex-shrink: 0;
+  margin: 0 auto;
+  /* ...keep everything else as it was */
+}
+
+/* US Letter page: 1.5in left, 1in right/top/bottom */
+.screenplay-page {
+  box-sizing: border-box;
+  width: 8.5in;
+  min-height: 11in;
+  padding: 1in 1in 1in 1.5in;
+  background: #fff;
+  color: #000;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 12pt;
+  line-height: 1;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+}
+
+.screenplay-page .cm-editor.cm-focused { outline: none; }
+.screenplay-page .cm-editor { background: transparent; height: auto !important; }
+.screenplay-page .cm-scroller { font-family: inherit; line-height: 1; overflow: visible !important; }
+.screenplay-page .cm-content { padding: 0; caret-color: #000; }
+.screenplay-page .cm-line { padding: 0; min-height: 1em; }
+
+/* Element formatting */
+.sp-scene-heading { font-weight: 700; text-transform: uppercase; }
+.sp-character     { margin-left: 22ch; text-transform: uppercase; max-width: 38ch; }
+.sp-parenthetical { margin-left: 16ch; max-width: 20ch; }
+.sp-dialogue      { margin-left: 10ch; max-width: 35ch; }
+.sp-transition    { text-align: right; text-transform: uppercase; }
+.sp-centered      { text-align: center; }
+
+.sp-page-break {
+  margin: 2em 0;
+  padding-top: 0.25em;
+  border-top: 1px dashed #c8c8c8;
+  text-align: right;
+  line-height: 1;
+  color: #8a8a8a;
+  user-select: none;
+}
